@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheel of Misfortune</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="spinButton">Spin</div>
+        <div class="wheel">
+            <div class="wheel-segment" style="--i:1; --clr: #db7093;"><span>Lose a Turn</span></div>
+            <div class="wheel-segment" style="--i:2; --clr: black;"><span>Bankrupt</span></div>
+            <div class="wheel-segment" style="--i:3; --clr: aquamarine;"><span>Lose 100 Points</span></div>
+            <div class="wheel-segment" style="--i:4; --clr: purple;"><span>Lose 200 Points</span></div>
+            <div class="wheel-segment" style="--i:5; --clr: rosybrown;"><span>Lose 300 Points</span></div>
+            <div class="wheel-segment" style="--i:6; --clr: greenyellow;"><span>Lose 400 Points</span></div>
+            <div class="wheel-segment" style="--i:7; --clr: grey;"><span>500</span></div>
+    </div>
+    <!-- <script src="script.js"></script> -->
+     <script>
+        let wheel = document.querySelector('.wheel');
+        let spinBtn = document.querySelector('.spinButton');
+        let value = Math.ceil(Math.random() * 3600);
+        spinBtn.onclick = function(){
+            wheel.style.transform = "rotate(" + value +"deg)";
+            value += Math.ceil(Math.random() * 3600);
+        }
+    </script>
+
+</body>
+</html>
