@@ -1,3 +1,10 @@
+:root {
+  --primary-color: #3498db;
+  --degree-of-segments: calc(360/var(--num-of-segments));
+  --tempDegree:45deg;
+  --num-of-segments: 7;
+  --space-between: 10px;
+}
 * {
     margin:0;
     padding:0;
@@ -18,7 +25,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-
 }
 .container .spinButton {
     position: absolute;
@@ -60,15 +66,19 @@ body {
     overflow: hidden;
     transition: transform 5s ease-in-out;
 }
-.container .wheel .wheel-segment {
+.container .wheel .wheel-segment { 
+    /* somewhere here */
+    /* var(--space-between) */
     position: absolute;
     width: 50%;
     height: 50%;
     background: var(--clr);
     transform-origin: bottom right;
-    transform: rotate(calc(45deg * var(--i)));
+    transform: rotate(calc(var(--degree-of-segments) * var(--i) * 1deg));
     /* for the rotation, we need to calculate how many pieces we have and then divide it by 100% */
-    clip-path: polygon(0 0, 68% 0, 100% 100%, 0 50%);
+    /* clip-path: polygon(0 0, 68% 0, 100% 100%, 0 50%); */
+    /* for 8 segments */
+    clip-path: polygon(0 0, 80% 0, 100% 100%, 0 50%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -77,9 +87,9 @@ body {
 }
 .container .wheel .wheel-segment span {
     position: relative;
-    transform: rotate(45deg);
-    font-size: 2em;
-    font-weight: 700;
+    transform: rotate(calc(var(--degree-of-segments)* 1deg));
+    font-size: 1em;
+    font-weight: 400;
     color: #fff;
     text-shadow: 3px 5px 2 px rgba(0,0,0,0.15);
 }
@@ -89,3 +99,18 @@ body {
     font-size: 0.75em;
     font-weight: 500;
 }  */
+.menu {
+    position: relative;
+    margin-left: 200px;;
+    width:400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #fff;
+    /* border-radius: 100%; */
+}
+.form {
+    background:#444;
+}
