@@ -1,9 +1,11 @@
 :root {
   --primary-color: #3498db;
-  --degree-of-segments: calc(360/var(--num-of-segments));
-  --tempDegree:45deg;
-  --num-of-segments: 7;
+  --degree-of-segments: calc(360/calc(var(--num-of-segments) - 1));
+  /* --tempDegree:45deg; */
+  --num-of-segments: 8;
   --space-between: 10px;
+  --colors-list: ; 
+  /* //make array, add colors manually. select individuals randomly from here */
 }
 * {
     margin:0;
