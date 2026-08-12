@@ -2,17 +2,30 @@ let wheel = document.querySelector('.wheel');
 let spinBtn = document.querySelector('.spinButton');
 let value = Math.ceil(Math.random() * 3600);
 let gameList = [];
-let colorArray = [];
+let colorArray = ["#B4D8E7", "#F1B1C2", "aquamarine", "purple", "#A37AB3", "greenyellow", "grey"];
+let lastColor = "grey";
+// colorPalettes: {cottonCandy: #B4D8E7; #ACBCD7; #F1B1C2; #D486B7; #A37AB3;} {sakura: #D5E0EF; #FEDCDC; #FFA7A7; #F25477; #EC2861}
+// {iceCaps: #FDD6CD; #B0CBE6; #A5B5D2; #496995; #1E3156;}
 
 //spin wheel function.
 // should add ability to pop up the winner.
+document.onload = function() {
+    console.log("onload");
+    // console.log(gameList);
+    // console.log("end onload");
+}
+
 spinBtn.onclick = function(){
+    console.log("onclick");
     wheel.style.transform = "rotate(" + value +"deg)";
     value += Math.ceil(Math.random() * 3600);
+    readOption();
 }
 //on load of file. 
 const filePicker = document.getElementById('filePicker');
 filePicker.addEventListener('change', async (event) => {
+    
+    console.log("onfileload");
     const file = event.target.files[0];
     if (!file) return;
     try {
@@ -26,112 +39,143 @@ filePicker.addEventListener('change', async (event) => {
         parseFile(cdl)
     });
 });
+
 function parseFile (cdl) {
-    gameList = cdl.split('\r\n');
+    gameList = cdl
+        .split(/\r?\n/)
+        .map((entry) => entry.trim())
+        .filter(Boolean);
     // console.log(cdl);
     // console.log(gameList);
     cleanPage();
     addSegments(gameList);
     // console.log("end parse file");
+    // change colors
+    // addColor();
 }
 function cleanPage () {
     document.getElementById("sampleData").remove();
+    //update to read whichever div is there and remove it.
 }
 function addSegments () {
-    //from memove sample data:
-    // console.log("starting add segments function");
-
-    //locate parent wheel
     const parent = document.querySelector('#wheel');
-    //define div1
     const newDiv = document.createElement('div');
-    //add class to div1
     newDiv.classList.add("newData");
-    // add attribute to div 1
     newDiv.setAttribute('id', 'newData');
-    //add div 1 to wheel 
     parent.append(newDiv);
 
-
-    // define parent2 as div1 using it's id now that it exists
     const parent2 = document.querySelector('#newData');
-    console.log("starting for loop");
-    //for all in gamelist create wedge and add wegde to parent 2
+    const safeCount = Math.max(1, gameList.length || 1);
+    const segmentAngle = 360 / safeCount;
+    generateWheel(safeCount, segmentAngle);
+
     for (let cnt = 0; cnt < gameList.length; cnt++) {
-        // define div1/the parent before denining div2/the bb
-        let newDiv2 = document.createElement('div');
+        const newDiv2 = document.createElement('div');
+        const color = addColor();
+        const startAngle = cnt * segmentAngle - 90;
+        const endAngle = startAngle + segmentAngle;
+        const midAngle = startAngle + (segmentAngle / 2);
+        const radius = 115;
+        const labelAngleRad = (midAngle * Math.PI) / 180;
+        const labelX = Math.cos(labelAngleRad) * radius;
+        const labelY = Math.sin(labelAngleRad) * radius;
+        const wedgeStyle = `--i:${cnt + 1}; --clr:${color}; --segment-angle:${segmentAngle}deg; --label-x:${labelX.toFixed(2)}px; --label-y:${labelY.toFixed(2)}px; --label-rotation:${midAngle.toFixed(2)}deg; background: conic-gradient(from ${startAngle}deg, ${color} 0deg ${endAngle - startAngle}deg, transparent ${endAngle - startAngle}deg 360deg);`;
 
-        console.log("cnt:" + cnt);
+        newDiv2.setAttribute('style', wedgeStyle);
+        newDiv2.setAttribute('id', `segment-${cnt + 1}`);
 
-     //TODO        Wedge creation stuff, set id to number count.
-     // add attributes to div2
-        newDiv2.setAttribute('style', '--i:'+ (cnt + 1) );
-        newDiv2.setAttribute('id', '--i:'+ (cnt + 1));
-        //add span as an attribute
-        // define span
-        let newSpan = document.createElement('span');
-        //set text to be name of game    
+        const newSpan = document.createElement('span');
         newSpan.textContent = gameList[cnt];
-        console.log("Name is: " + gameList[cnt]);
-        // newDiv2.setAttribute('', '' + newSpan);
         newDiv2.append(newSpan);
 
-     // add class to div2
         newDiv2.classList.add("wheel-segment");
-    
-     //TODO        add details to div1
-     //add span to non existent div before placing div
-        
-     //add div2 to div1        
         parent2.append(newDiv2);
-     //add span to div2
-        // newDiv2.append(newSpan);
-        console.log("added wedge,next loop");
-     
-            
-    
     }
-    console.log("ending for loop");
-
-    // console.log("well, we tried to add segments");
-
-    generateWheel(gameList.length);
-
-    // console.log("gameList.length" + gameList.length);
-
-    // console.log("well, we tried to fix the css");
-    
-
-    console.log("finished running function add segments");
-
 }
 
-function generateWheel(numGame) {
-    var r = document.querySelector(':root');
-    var rs = getComputedStyle(r);
-    r.style.setProperty('--num-of-segments', numGame);
+function addColor(){
+    // #1E3156
+    myColor = colorArray[Math.floor(Math.random() * colorArray.length)];
+    console.log("color is");
+    while (lastColor == myColor) {
+        // console.log("need to reroll");
+        myColor = colorArray[Math.floor(Math.random() * colorArray.length)];
+        // console.log("new color is");
+    }
+    lastColor = myColor;
+    // console.log("updated last color");
+    return myColor;    
 }
-
-
-onload = function(){
-    // sampleData
-    // assign a variable with the sample data to autofill. 
-    // an array
-
-    // check how many variables are in the array
-    // assign that number to a variable
-    // generateWheel(that number);
-
-
-    // when the screen loads we should be able to pull in the records to spin with.
-    // we should start with a pop up asking if it wants to connect to discord. for now that wont work. so we'll just skip allowing them to select it. 
-    // popup: "Would you like to connect to Steam?" "YES"//coming soon "NO"//default.
+function generateWheel(numGame, segmentAngle = 360 / Math.max(1, numGame || 1)) {
+    console.log("numGame: " + numGame + " segmentAngle: " + segmentAngle);
+    const safeCount = Math.max(1, numGame || 1);
+    const root = document.querySelector(':root');
+    const labelSize = Math.max(0.55, Math.min(1, 1.15 - (safeCount * 0.015))).toFixed(2);
+    console.log("safeCount: " + safeCount + " root: " + root + " labelSize: " + labelSize);
+    root.style.setProperty('--num-of-segments', safeCount);
+    root.style.setProperty('--degree-of-segments', `${segmentAngle}deg`);
+    root.style.setProperty('--segment-label-size', `${labelSize}em`);
 }
+function readOption() {
+    //read coordinates of rect
+    //
+    element=document.querySelector('.spinButton');
+    var rect = element.getBoundingClientRect();
+    console.log(rect.top, rect.right, rect.bottom, rect.left);
+    var xval = rect.left + ((rect.right - rect.left) / 2);
+    var yval =  rect.top;
+    //get xy of pointer
+    // get elemetn by id pointer
+    var element1 = document.elementsFromPoint(xval, yval +10);
 
+    // get by unique slice id
+    // document.elementFromPoint(x, y) or document.elementsFromPoint(x, y).
+
+    // spinButton = class.
+    // .spinButton::before
+    // delay alert until after animation
+    // alert('Element is ' + element1[0].className);
+    // create a 10 px div in neon green to determine where the pointer is
+    const pointerIndicator = document.createElement('div');
+    pointerIndicator.style.position = 'absolute';
+    pointerIndicator.style.width = '5px';
+    pointerIndicator.style.height = '5px';
+    pointerIndicator.style.backgroundColor = 'green';
+    pointerIndicator.style.left = `${xval}px`;
+    pointerIndicator.style.top = `${yval - 100}px`;
+    document.body.appendChild(pointerIndicator);
+
+    //get the xy coordinate of the spinny thingy and pop up an alert 
+    //option to close window.
+
+
+    // get the area under the square
+    // see if any divs are overlapping. 
+    // alert content of div/span.
+
+
+}
 //when no:
 // pull up a FORM so the user can enter their values. 
 //maybe keep the form on the right side so we can remove or add values.
 // when the user has completed adding the values, we can begin composing the wheel. 
-// I can set default values for how many wheel slices to use and then update them later. 
 // fill wheel function.
 
+
+// TODO add ability to remove section under wheel instead of sample data so you can load multiple files.
+
+//beyond scope: 
+// add ability to enter manually. via a form. for online usage. (currently local only);
+// onload = function(){
+//     // sampleData
+//     // assign a variable with the sample data to autofill. 
+//     // when the screen loads we should be able to pull in the records to spin with.
+//     // we should start with a pop up asking if it wants to connect to discord. for now that wont work. so we'll just skip allowing them to select it. 
+//     // popup: "Would you like to connect to Steam?" "YES"//coming soon "NO"//default.
+// }
+// add ability to download list as txt file to reuse later.
+//add steam integration to read your games.
+//determine which games are multiplayer.
+//determine which games your friend has. sort games based on what both players have.
+//add ability for multiple friends
+//catch errors for no games found.

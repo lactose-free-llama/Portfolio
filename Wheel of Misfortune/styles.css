@@ -1,11 +1,12 @@
 :root {
   --primary-color: #3498db;
-  --degree-of-segments: calc(360/calc(var(--num-of-segments) - 1));
-  /* --tempDegree:45deg; */
-  --num-of-segments: 8;
+  --degree-of-segments: 51;
+  --num-of-segments: 7;
   --space-between: 10px;
-  --colors-list: ; 
-  /* //make array, add colors manually. select individuals randomly from here */
+  --demoSlice: 100;
+  --slice-percentage: 84%;
+  --segment-label-size: 1em;
+  /* --sliceSize: 8; */
 }
 * {
     margin:0;
@@ -68,32 +69,28 @@ body {
     overflow: hidden;
     transition: transform 5s ease-in-out;
 }
-.container .wheel .wheel-segment { 
-    /* somewhere here */
-    /* var(--space-between) */
+.container .wheel .wheel-segment {
     position: absolute;
-    width: 50%;
-    height: 50%;
-    background: var(--clr);
-    transform-origin: bottom right;
-    transform: rotate(calc(var(--degree-of-segments) * var(--i) * 1deg));
-    /* for the rotation, we need to calculate how many pieces we have and then divide it by 100% */
-    /* clip-path: polygon(0 0, 68% 0, 100% 100%, 0 50%); */
-    /* for 8 segments */
-    clip-path: polygon(0 0, 80% 0, 100% 100%, 0 50%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
     user-select: none;
-    cursor:pointer;
+    cursor: pointer;
 }
 .container .wheel .wheel-segment span {
-    position: relative;
-    transform: rotate(calc(var(--degree-of-segments)* 1deg));
-    font-size: 1em;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    transform: translate(-50%, -50%) translate(var(--label-x), var(--label-y)) rotate(var(--label-rotation));
+    font-size: var(--segment-label-size);
     font-weight: 400;
     color: #fff;
-    text-shadow: 3px 5px 2 px rgba(0,0,0,0.15);
+    text-shadow: 3px 5px 2px rgba(0,0,0,0.15);
+    text-align: center;
+    z-index: 2;
+    line-height: 1.1;
+    pointer-events: none;
 }
 /* .container .wheel .wheel-segment span::after {
     content: '$';
